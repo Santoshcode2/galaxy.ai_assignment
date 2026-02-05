@@ -47,7 +47,7 @@ export default function PropertiesPanel({ selectedNode, updateNodeData }: any) {
             <textarea
               name="prompt"
               rows={6}
-              className="w-full border rounded-md p-2 text-sm focus:ring-purple-500 outline-none"
+              className="w-full border rounded-md p-2 textnpm install -D tailwindcss postcss autoprefixer-sm focus:ring-purple-500 outline-none"
               placeholder="e.g., Summarize this text..."
               value={selectedNode.data.prompt || ''}
               onChange={handleChange}
