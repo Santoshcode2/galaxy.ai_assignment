@@ -1,0 +1,5 @@
+{
+  "/api/check/route": "app/api/check/route.js",
+  "/api/run/route": "app/api/run/route.js",
+  "/page": "app/page.js"
+}

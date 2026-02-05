@@ -1,0 +1,36 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+url = "file:./dev.db"
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  
+  // CHANGED: We use String instead of Json for SQLite compatibility
+  nodes       String   
+  edges       String   
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  runs        WorkflowRun[]
+}
+
+model WorkflowRun {
+  id          String   @id @default(cuid())
+  workflowId  String
+  workflow    Workflow @relation(fields: [workflowId], references: [id])
+  status      String   @default("PENDING")
+  
+  // CHANGED: We use String instead of Json for SQLite compatibility
+  nodeStates  String   @default("{}") 
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
